@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact - ZapSoe Official Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .contact-section {
+            padding: 40px 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a2e, #0f3460);
+            min-height: 70vh;
+        }
+
+        .contact-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #00d4ff;
+            text-shadow: 0 0 10px rgba(0,212,255,0.5);
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1e1e2e, #2a2a3e);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+            border: 1px solid #00d4ff;
+        }
+
+        .contact-form label {
+            display: block;
+            font-size: 16px;
+            margin-bottom: 5px;
+            text-align: left;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #00d4ff;
+            border-radius: 8px;
+            font-size: 14px;
+            background: rgba(255,255,255,0.1);
+            color: #ffffff;
+        }
+
+        .contact-form input::placeholder, .contact-form textarea::placeholder {
+            color: #aaa;
+        }
+
+        .contact-form button {
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .contact-form button:hover {
+            background: linear-gradient(45deg, #ff00ea, #cc0099);
+            transform: scale(1.05);
+        }
+
+        .contact-details {
+            margin-top: 40px;
+        }
+
+        .contact-details p {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #ffffff;
+        }
+
+        .contact-details strong {
+            color: #00d4ff;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="home.html" style="text-decoration: none; color: white;">
+            <div class="logo">ZapSoe</div>
+        </a>
+        <button id="hamburger" class="hamburger">&#9776;</button>
+        <nav>
+            <ul>
+                <li><a href="newarrivals.html">New Arrivals</a></li>
+                <li><a href="#">Category</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="men.html">Men</a></li>
+                        <li><a href="women.html">Women</a></li>
+                        <li><a href="kids.html">Kids</a></li>
+                    </ul>
+                </li>
+                <li><a href="brand.html">Brand</a></li>
+                <li><a href="kontak.html">Contact</a></li>
+                <li class="cart">
+                    <a href="#" id="cart-link">
+                        <span class="cart-icon">🛒</span> 
+                        <span id="cart-count">0</span>
+                    </a>
+                    <ul class="cart-dropdown">
+                        <li id="cart-items">Cart is empty</li>
+                        <li><a href="#" id="checkout-button">Checkout</a></li>
+                    </ul>
+                    <button id="clear-cart-button" class="clear-cart-button" title="Clear Cart">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button id="logout-button" class="logout-button" title="Logout">
+                        <i class="fas fa-sign-out-alt"></i> 
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="sidebar" class="sidebar">
+        <button id="close-sidebar" class="close-sidebar">&times;</button>
+        <ul>
+            <li><a href="newarrivals.html">New Arrivals</a></li>
+            <li><a href="#">Category</a>
+                <ul class="dropdown-menu">
+                    <li><a href="men.html">Men</a></li>
+                    <li><a href="women.html">Women</a></li>
+                    <li><a href="kids.html">Kids</a></li>
+                </ul>
+            </li>
+            <li><a href="brand.html">Brand</a></li>
+            <li><a href="kontak.html">Contact</a></li>
+            <li class="cart">
+                <a href="#" id="cart-link-sidebar">
+                    <span class="cart-icon">🛒</span> 
+                    <span id="cart-count-sidebar">0</span>
+                </a>
+                <ul class="cart-dropdown">
+                    <li id="cart-items-sidebar">Cart is empty</li>
+                    <li><a href="#" id="checkout-button-sidebar">Checkout</a></li>
+                </ul>
+                <button id="clear-cart-button-sidebar" class="clear-cart-button" title="Clear Cart">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <button id="logout-button-sidebar" class="logout-button" title="Logout">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </li>
+        </ul>
+    </aside>
+
+    <section class="contact-section">
+        <h2>Contact Us</h2>
+        <form class="contact-form" id="contact-form" action="#" method="post" onsubmit="return showConfirmation()">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name" required>
+
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Write your message" required></textarea>
+
+            <button type="submit" title="Send Message">Send Message</button>
+        </form>
+
+        <div class="contact-details">
+            <p><strong>Email:</strong> jaiswalpiyush040@gmail.com</p>
+            <p><strong>Phone:</strong> +91  9142143711</p>
+            <p><strong>Address:</strong> Iter ,Khandagiri, Bhubaneshwar, Odisha 751007, India</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 ZapSoe Official Store</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        function showConfirmation() {
+            alert("Your message has been sent successfully!");
+            return false;
+        }
+    </script>
+</body>
+</html>

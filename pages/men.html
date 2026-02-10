@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZapSoe Official Store - Men</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Advertisement Banner */
+        .advertisement-banner {
+            background-color: #fffbf2; /* Sesuaikan dengan latar belakang */
+            text-align: center;
+            padding: 0; /* Menghapus padding agar gambar menyesuaikan penuh */
+            width: 100%; /* Gambar mengisi lebar penuh kontainer */
+            height: 80vh; /* Menggunakan 100% tinggi layar (viewport) */
+            overflow: hidden; /* Menghindari bagian gambar yang keluar dari kontainer */
+            background-color: #ffffff;
+        }
+
+        .advertisement-banner img {
+            width: 100%; /* Gambar mengisi lebar penuh */
+            height: 100%; /* Gambar mengisi seluruh tinggi kontainer */
+            object-fit: cover; /* Menutupi area kontainer */
+            object-position: center center; /* Fokuskan gambar pada tengah */
+            border: 3px solid #ddd; /* Menambahkan border untuk estetika */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Efek bayangan */
+        }
+
+        /* Product section */
+        .product-section {
+            padding: 40px 20px;
+            background-color: #f8f8f8;
+            text-align: center;
+        }
+
+        .product-section h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        .product-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            width: 250px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .product-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .product-card p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #333333;
+        }
+
+        .product-card .price {
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .product-card .add-to-cart {
+            background-color: #1E1E1E;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .product-card .add-to-cart:hover {
+            background-color: #444;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .product-container {
+                grid-template-columns: repeat(4, 1fr); /* 4 items per row on smaller screens */
+            }
+        }
+
+        @media (max-width: 992px) {
+            .product-container {
+                grid-template-columns: repeat(3, 1fr); /* 3 items per row */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-container {
+                grid-template-columns: repeat(2, 1fr); /* 2 items per row */
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-container {
+                grid-template-columns: repeat(1, 1fr); /* 1 item per row */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="home.html" style="text-decoration: none; color: white;">
+            <div class="logo">ZapSoe</div>
+        </a>
+        <nav>
+            <ul>
+                <li><a href="newarrivals.html">New Arrivals</a></li>
+                <li><a href="#">Category</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="men.html">Men</a></li>
+                        <li><a href="women.html">Women</a></li>
+                        <li><a href="kids.html">Kids</a></li>
+                    </ul>
+                </li>
+                <li><a href="brand.html">Brand</a></li>
+                <li><a href="kontak.html">Contact</a></li>
+                <li class="cart">
+                    <a href="#" id="cart-link">
+                        <span class="cart-icon">🛒</span> 
+                        <span id="cart-count">0</span>
+                    </a>
+                    <ul class="cart-dropdown">
+                        <li id="cart-items">Cart is empty</li>
+                        <li><a href="#" id="checkout-button">Checkout</a></li>
+                    </ul>
+                    <button id="clear-cart-button" class="clear-cart-button">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button id="logout-button" class="logout-button">
+                        <i class="fas fa-sign-out-alt"></i>  <!-- Icon logout -->
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="advertisement-banner">
+        <img src="../img/MEN.jpg" alt="50% Discount for All Products!">
+    </div>
+
+    <section class="product-section">
+        <h2>Men's Products</h2>
+        <div class="product-container">
+            <div class="product-card">
+                <img src="../img/NIKE_DUNK_LOW.jpg" alt="Men's Sneakers">
+                <h3>Men's Sneakers</h3>
+                <p>Men</p>
+                <p>White/Black</p>
+                <p class="price">₹8,695</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (512)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/ADIDAS_SAMBA.jpg" alt="Men's Boots">
+                <h3>Men's Boots</h3>
+                <p>Men</p>
+                <p>Brown Leather</p>
+                <p class="price">₹8,999</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (892)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/NIKE_COURT_LEGACY.jpg" alt="Men's Loafers">
+                <h3>Men's Loafers</h3>
+                <p>Men</p>
+                <p>Black</p>
+                <p class="price">₹9,695</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (234)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/NIKE_V2K.jpg" alt="Men's Running Shoes">
+                <h3>Men's Running Shoes</h3>
+                <p>Men</p>
+                <p>Grey</p>
+                <p class="price">₹7,995</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (445)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/NB_550_Orange.jpg" alt="Men's Sandals">
+                <h3>Men's Sandals</h3>
+                <p>Men</p>
+                <p>Beige</p>
+                <p class="price">₹8,295</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (678)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/CONVERSE_WEAPON.jpg" alt="Men's High Tops">
+                <h3>Men's High Tops</h3>
+                <p>Men</p>
+                <p>White</p>
+                <p class="price">₹7,295</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (356)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/VANS_OLDSKULL.jpg" alt="Men's Canvas Shoes">
+                <h3>Men's Canvas Shoes</h3>
+                <p>Men</p>
+                <p>Blue</p>
+                <p class="price">₹5,495</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (189)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/ADIDAS_GAZELLE.jpg" alt="Men's Flip Flops">
+                <h3>Men's Flip Flops</h3>
+                <p>Men</p>
+                <p>Black</p>
+                <p class="price">₹6,795</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (267)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 ZapSoe Official Store</p>
+    </footer>
+    <script src="checkout.js"></script>
+    <script src="../js/script.js"></script>
+</body>
+</html>

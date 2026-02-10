@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZapSoe Official Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="home.html" style="text-decoration: none; color: white;">
+            <div class="logo">ZapSoe</div>
+        </a>
+        <div class="hamburger" id="hamburger">☰</div>
+        <nav>
+            <ul>
+                <li><a href="newarrivals.html">New Arrivals</a></li>
+                <li><a href="#">Category</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="men.html">Men</a></li>
+                        <li><a href="women.html">Women</a></li>
+                        <li><a href="kids.html">Kids</a></li>
+                    </ul>
+                </li>
+                <li><a href="brand.html">Brand</a></li>
+                <li><a href="kontak.html">Contact</a></li>
+                <li class="cart">
+                    <a href="#" id="cart-link">
+                        <span class="cart-icon">🛒</span>
+                        <span id="cart-count">0</span>
+                    </a>
+                    <ul class="cart-dropdown">
+                        <li id="cart-items">Cart is empty</li>
+                        <li><a href="#" id="checkout-button">Checkout</a></li>
+                    </ul>
+                    <button id="clear-cart-button" class="clear-cart-button">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button id="logout-button" class="logout-button">
+                        <i class="fas fa-sign-out-alt"></i>  <!-- Icon logout -->
+                    </button>
+                </li>
+            </ul>
+        </nav>
+        <div class="sidebar-overlay" id="sidebar-overlay"></div>
+        <div class="sidebar" id="sidebar">
+            <button class="close-sidebar" id="close-sidebar">&times;</button>
+            <ul>
+                <li><a href="newarrivals.html">New Arrivals</a></li>
+                <li><a href="#">Category</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="men.html">Men</a></li>
+                        <li><a href="women.html">Women</a></li>
+                        <li><a href="kids.html">Kids</a></li>
+                    </ul>
+                </li>
+                <li><a href="brand.html">Brand</a></li>
+                <li><a href="kontak.html">Contact</a></li>
+                <li class="cart">
+                    <a href="#" id="cart-link-sidebar">
+                        <span class="cart-icon">🛒</span>
+                        <span id="cart-count-sidebar">0</span>
+                    </a>
+                    <ul class="cart-dropdown">
+                        <li id="cart-items-sidebar">Cart is empty</li>
+                        <li><a href="#" id="checkout-button-sidebar">Checkout</a></li>
+                    </ul>
+                    <button id="clear-cart-button-sidebar" class="clear-cart-button">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button id="logout-button-sidebar" class="logout-button">
+                        <i class="fas fa-sign-out-alt"></i>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="hero">
+        <h1 class="typing"></h1>
+        <p class="greeting">Welcome to India's Premium Shoe Store!</p>
+        <a href="brand.html">
+            <button class="shop-now">Shop Now</button>
+        </a>
+    </div>
+
+    <section class="bestseller-section">
+        <h2>Best Seller</h2>
+        <div class="carousel-container">
+            <button class="carousel-btn prev" id="prevBtn">❮</button>
+            <div class="carousel-wrapper">
+                <div class="carousel-slide active" data-name="Nike Air Force 1'07" data-price="₹1,729" data-desc="Classic Nike sneaker with timeless design and superior comfort">
+                    <img src="https://static.nike.com/a/images/c_limit,w_592,f_auto/t_product_v1/0c8566eb-3260-4890-8944-1c65eb22de46/AIR+FORCE+1+%28GS%29.png" alt="Nike Air Force 1">
+                </div>
+                <div class="carousel-slide" data-name="Nike Court Vision Low" data-price="₹1,069" data-desc="Stylish court-inspired sneaker perfect for everyday wear">
+                    <img src="https://static.nike.com/a/images/c_limit,w_592,f_auto/t_product_v1/eaf524f7-a9f7-4f70-a438-1b0480eb2540/NIKE+COURT+VISION+LO.png" alt="Nike Court Vision Low">
+                </div>
+                <div class="carousel-slide" data-name="Nike Dunk Low Retro" data-price="₹1,549" data-desc="Iconic basketball shoe reimagined for modern street style">
+                    <img src="https://static.nike.com/a/images/c_limit,w_592,f_auto/t_product_v1/0f76f73e-2578-4d62-abab-c5563ea4f78c/NIKE+DUNK+LOW+RETRO.png" alt="Nike Dunk Low Retro">
+                </div>
+                <div class="carousel-slide" data-name="Adidas Samba OG" data-price="₹1,800" data-desc="Legendary soccer shoe with premium leather and iconic 3-stripes">
+                    <img src="../img/ADIDAS_SAMBA.jpg" alt="Adidas Samba">
+                </div>
+                <div class="carousel-slide" data-name="New Balance 550" data-price="₹2,199" data-desc="Retro basketball silhouette with premium materials">
+                    <img src="https://nb.scene7.com/is/image/NB/bb550pwb_nb_02_i?$pdpflexf2$" alt="New Balance 550">
+                </div>
+                <div class="carousel-slide" data-name="Puma Suede Classic" data-price="₹1,299" data-desc="Timeless suede sneaker with vintage appeal">
+                    <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_600,h_600/global/393920/01/sv01/fnd/IND/fmt/png/Suede-Classic-XXI-Sneakers" alt="Puma Suede">
+                </div>
+                <div class="carousel-slide" data-name="Vans Old Skool" data-price="₹1,499" data-desc="Classic skate shoe with signature side stripe">
+                    <img src="https://images.vans.com/is/image/Vans/VN000D3HY28-HERO?$583x583$" alt="Vans Old Skool">
+                </div>
+                <div class="carousel-slide" data-name="Converse Weapon" data-price="₹4,499" data-desc="Heritage basketball shoe with bold retro styling">
+                    <img src="../img/CONVERSE_WEAPON.jpg" alt="Converse Weapon">
+                </div>
+            </div>
+            <button class="carousel-btn next" id="nextBtn">❯</button>
+        </div>
+        <div class="product-details">
+            <h3 id="productName">Nike Air Force 1'07</h3>
+            <p id="productDesc">Classic Nike sneaker with timeless design and superior comfort</p>
+            <p class="price" id="productPrice">₹1,729</p>
+            <button class="add-to-cart-carousel" id="addToCartCarousel">Add to Cart</button>
+        </div>
+    </section>
+
+    <section class="featured-brands">
+        <h2>Shop by Brand</h2>
+        <div class="brand-grid">
+            <div class="brand-card">
+                <img src="../img/NIKE_LOGO.png" alt="Nike">
+                <h3>Nike</h3>
+                <p>Just Do It</p>
+                <a href="nike.html"><button>Explore</button></a>
+            </div>
+            <div class="brand-card">
+                <img src="../img/ADIDAS_LOGO.png" alt="Adidas">
+                <h3>Adidas</h3>
+                <p>Impossible is Nothing</p>
+                <a href="adidas.html"><button>Explore</button></a>
+            </div>
+            <div class="brand-card">
+                <img src="../img/PUMA_LOGO.png" alt="Puma">
+                <h3>Puma</h3>
+                <p>Forever Faster</p>
+                <a href="puma.html"><button>Explore</button></a>
+            </div>
+            <div class="brand-card">
+                <img src="../img/NB_LOGO.png" alt="New Balance">
+                <h3>New Balance</h3>
+                <p>Run Your Way</p>
+                <a href="nb.html"><button>Explore</button></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="promo-section">
+        <div class="promo-card">
+            <img src="https://static.nike.com/a/images/f_auto/dpr_1.0,cs_srgb/w_1423,c_limit/3f500dab-a1d7-4b0d-9b37-bb9c99a8d8e7/nike-just-do-it.jpg" alt="Running">
+            <div class="promo-content">
+                <h2>Run Like Never Before</h2>
+                <p>Discover the latest running shoes with advanced cushioning technology</p>
+                <a href="men.html"><button>Shop Running</button></a>
+            </div>
+        </div>
+        <div class="promo-card">
+            <img src="https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa/global/cms/grid/puma-suede-50-grid-1" alt="Lifestyle">
+            <div class="promo-content">
+                <h2>Street Style Essentials</h2>
+                <p>Classic sneakers that never go out of style</p>
+                <a href="women.html"><button>Shop Lifestyle</button></a>
+            </div>
+        </div>
+    </section>
+
+    <section class="trending-section">
+        <h2>🔥 Trending Now</h2>
+        <div class="trending-grid">
+            <div class="trending-item">
+                <img src="https://static.nike.com/a/images/c_limit,w_592,f_auto/t_product_v1/0f76f73e-2578-4d62-abab-c5563ea4f78c/NIKE+DUNK+LOW+RETRO.png" alt="Dunk Low">
+                <div class="trending-badge">HOT</div>
+                <h3>Nike Dunk Low</h3>
+                <p>₹1,549</p>
+            </div>
+            <div class="trending-item">
+                <img src="../img/ADIDAS_SAMBA.jpg" alt="Samba">
+                <div class="trending-badge">NEW</div>
+                <h3>Adidas Samba</h3>
+                <p>₹1,800</p>
+            </div>
+            <div class="trending-item">
+                <img src="https://nb.scene7.com/is/image/NB/bb550pwb_nb_02_i?$pdpflexf2$" alt="NB 550">
+                <div class="trending-badge">SALE</div>
+                <h3>New Balance 550</h3>
+                <p>₹2,199</p>
+            </div>
+            <div class="trending-item">
+                <img src="https://images.vans.com/is/image/Vans/VN000D3HY28-HERO?$583x583$" alt="Old Skool">
+                <div class="trending-badge">TOP</div>
+                <h3>Vans Old Skool</h3>
+                <p>₹1,499</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="customer-reviews">
+        <h2>What Our Customers Say</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Best quality shoes! Fast delivery and amazing customer service."</p>
+                <h4>- Rahul Sharma</h4>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Authentic products at great prices. Highly recommended!"</p>
+                <h4>- Priya Patel</h4>
+            </div>
+            <div class="review-card">
+                <div class="stars">⭐⭐⭐⭐⭐</div>
+                <p>"Love my new sneakers! Perfect fit and super comfortable."</p>
+                <h4>- Arjun Singh</h4>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2024 ZapSoe Official Store</p>
+    </footer>
+    <script src="../js/script.js"></script>
+
+    <script>
+        // Logout button action
+        document.getElementById('logout-button').addEventListener('click', function() {
+            window.location.href = '../index.html';  // Redirect to login page
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Page</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Advertisement Banner */
+        .advertisement-banner {
+            background-color: #fffbf2; /* Sesuaikan dengan latar belakang */
+            text-align: center;
+            padding: 0; /* Menghapus padding agar gambar menyesuaikan penuh */
+            width: 100%; /* Gambar mengisi lebar penuh kontainer */
+            height: 80vh; /* Menggunakan 100% tinggi layar (viewport) */
+            overflow: hidden; /* Menghindari bagian gambar yang keluar dari kontainer */
+            background-color: #ffffff;
+        }
+
+        .advertisement-banner img {
+            width: 100%; /* Gambar mengisi lebar penuh */
+            height: 100%; /* Gambar mengisi seluruh tinggi kontainer */
+            object-fit: contain; /* Menutupi area kontainer */
+            object-position: center center; /* Fokuskan gambar pada tengah */
+            border: 3px solid #ddd; /* Menambahkan border untuk estetika */
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Efek bayangan */
+        }
+
+        /* Product section */
+        .product-section {
+            padding: 40px 20px;
+            background-color: #f8f8f8;
+            text-align: center;
+        }
+
+        .product-section h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+        }
+
+        .product-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 20px;
+            width: 250px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+
+        .product-card h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .product-card p {
+            font-size: 14px;
+            margin-bottom: 15px;
+            color: #333333;
+        }
+
+        .product-card .price {
+            color: #000000;
+            font-weight: bold;
+        }
+
+        .product-card .add-to-cart {
+            background-color: #1E1E1E;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+        }
+
+        .product-card .add-to-cart:hover {
+            background-color: #444;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1200px) {
+            .product-container {
+                grid-template-columns: repeat(4, 1fr); /* 4 items per row on smaller screens */
+            }
+        }
+
+        @media (max-width: 992px) {
+            .product-container {
+                grid-template-columns: repeat(3, 1fr); /* 3 items per row */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-container {
+                grid-template-columns: repeat(2, 1fr); /* 2 items per row */
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-container {
+                grid-template-columns: repeat(1, 1fr); /* 1 item per row */
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="home.html" style="text-decoration: none; color: white;">
+            <div class="logo">ZapSoe</div>
+        </a>
+        <button id="hamburger" class="hamburger">&#9776;</button>
+        <nav>
+            <ul>
+                <li><a href="newarrivals.html">New Arrivals</a></li>
+                <li><a href="#">Category</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="men.html">Men</a></li>
+                        <li><a href="women.html">Women</a></li>
+                        <li><a href="kids.html">Kids</a></li>
+                    </ul>
+                </li>
+                <li><a href="brand.html">Brand</a></li>
+                <li><a href="kontak.html">Contact</a></li>
+                <li class="cart">
+                    <a href="#" id="cart-link">
+                        <span class="cart-icon">🛒</span> 
+                        <span id="cart-count">0</span>
+                    </a>
+                    <ul class="cart-dropdown">
+                        <li id="cart-items">Cart is empty</li>
+                        <li><a href="#" id="checkout-button">Checkout</a></li>
+                    </ul>
+                    <button id="clear-cart-button" class="clear-cart-button">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <button id="logout-button" class="logout-button">
+                        <i class="fas fa-sign-out-alt"></i>  <!-- Icon logout -->
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <aside id="sidebar" class="sidebar">
+        <button id="close-sidebar" class="close-sidebar">&times;</button>
+        <ul>
+            <li><a href="newarrivals.html">New Arrivals</a></li>
+            <li><a href="#">Category</a>
+                <ul class="dropdown-menu">
+                    <li><a href="men.html">Men</a></li>
+                    <li><a href="women.html">Women</a></li>
+                    <li><a href="kids.html">Kids</a></li>
+                </ul>
+            </li>
+            <li><a href="brand.html">Brand</a></li>
+            <li><a href="kontak.html">Contact</a></li>
+            <li class="cart">
+                <a href="#" id="cart-link-sidebar">
+                    <span class="cart-icon">🛒</span> 
+                    <span id="cart-count-sidebar">0</span>
+                </a>
+                <ul class="cart-dropdown">
+                    <li id="cart-items-sidebar">Cart is empty</li>
+                    <li><a href="#" id="checkout-button-sidebar">Checkout</a></li>
+                </ul>
+                <button id="clear-cart-button-sidebar" class="clear-cart-button">
+                    <i class="fas fa-trash"></i>
+                </button>
+                <button id="logout-button-sidebar" class="logout-button">
+                    <i class="fas fa-sign-out-alt"></i>  <!-- Icon logout -->
+                </button>
+            </li>
+        </ul>
+    </aside>
+
+    <div class="advertisement-banner">
+        <img src="../img/WOMEN8.jpg" alt="Diskon 50% untuk Semua Produk!">
+    </div>
+
+    <section class="product-section">
+        <h2>Women's Products</h2>
+        <div class="product-container">
+            <div class="product-card">
+                <img src="../img/women-footwear/red high heels.jpg" alt="Red High Heels">
+                <h3>Red High Heels</h3>
+                <p>Women</p>
+                <p>Red Leather</p>
+                <p class="price">₹8,999</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (523)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/women-footwear/Black Ankle Boots.webp" alt="Black Ankle Boots">
+                <h3>Black Ankle Boots</h3>
+                <p>Women</p>
+                <p>Black Leather</p>
+                <p class="price">₹7,999</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (378)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/women-footwear/White Sneakers.jpg" alt="White Sneakers">
+                <h3>White Sneakers</h3>
+                <p>Women</p>
+                <p>White Canvas</p>
+                <p class="price">₹6,999</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (245)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/women-footwear/White Sandals.jpg" alt="White Sandals">
+                <h3>White Sandals</h3>
+                <p>Women</p>
+                <p>White Leather</p>
+                <p class="price">₹5,999</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (289)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/women-footwear/Black Stiletto Heels.webp" alt="Black Stiletto Heels">
+                <h3>Black Stiletto Heels</h3>
+                <p>Women</p>
+                <p>Black Patent</p>
+                <p class="price">₹8,499</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (267)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/women-footwear/White Platform Heels.png" alt="White Platform Heels">
+                <h3>White Platform Heels</h3>
+                <p>Women</p>
+                <p>White Platform</p>
+                <p class="price">₹7,499</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (156)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/women-footwear/Beige Wedge Sandals.jpg" alt="Beige Wedge Sandals">
+                <h3>Beige Wedge Sandals</h3>
+                <p>Women</p>
+                <p>Beige Wedge</p>
+                <p class="price">₹5,499</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (223)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+
+            <div class="product-card">
+                <img src="../img/women-footwear/Pink Ballet Flats.jpg" alt="Pink Ballet Flats">
+                <h3>Pink Ballet Flats</h3>
+                <p>Women</p>
+                <p>Pink Satin</p>
+                <p class="price">₹9,299</p>
+                <p>⭐️⭐️⭐️⭐️⭐️ (291)</p>
+                <button class="add-to-cart">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 ZapSoe Official Store</p>
+    </footer>
+    <script src="../js/script.js"></script>
+</body>
+</html>

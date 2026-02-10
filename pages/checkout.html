@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+        }
+
+        .checkout-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #1e1e2e, #2a2a3e);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 20px rgba(0,212,255,0.3);
+            border: 1px solid #00d4ff;
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .checkout-header h1 {
+            font-size: 32px;
+            background: linear-gradient(45deg, #00d4ff, #ff00ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th,
+        table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #00d4ff;
+            color: #e0e0e0;
+        }
+
+        table th {
+            background: rgba(0,212,255,0.1);
+            font-weight: bold;
+            color: #00d4ff;
+        }
+
+        .total-section {
+            text-align: right;
+            font-size: 22px;
+            margin-top: 20px;
+            font-weight: bold;
+            color: #00d4ff;
+            text-shadow: 0 0 10px rgba(0,212,255,0.5);
+        }
+
+        .checkout-button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            color: white;
+            padding: 18px;
+            text-align: center;
+            border: none;
+            font-size: 18px;
+            border-radius: 25px;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .checkout-button:hover {
+            background: linear-gradient(45deg, #ff00ea, #cc0099);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,0,234,0.5);
+        }
+
+        /* Modal Style */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Dark background with opacity */
+            padding-top: 60px;
+            transition: opacity 0.3s ease-in-out;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1e1e2e, #2a2a3e);
+            margin: 5% auto;
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #00d4ff;
+            width: 80%;
+            max-width: 500px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5), 0 0 20px rgba(0,212,255,0.3);
+        }
+
+        .close {
+            color: #00d4ff;
+            float: right;
+            font-size: 32px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: #ff00ea;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            background: linear-gradient(45deg, #00d4ff, #ff00ea);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .modal-content p {
+            color: #e0e0e0;
+            font-size: 18px;
+        }
+
+        .modal-content ul {
+            list-style-type: none;
+            padding-left: 0;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        .modal-content ul li {
+            margin-bottom: 10px;
+            text-align: left;
+            color: #00d4ff;
+        }
+
+        .modal-content button {
+            background: linear-gradient(45deg, #00d4ff, #0099cc);
+            color: white;
+            padding: 15px 30px;
+            font-size: 16px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 20px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .modal-content button:hover {
+            background: linear-gradient(45deg, #ff00ea, #cc0099);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255,0,234,0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <div class="checkout-header">
+            <h1>Checkout</h1>
+        </div>
+        <div id="cart-items-container">
+            <table id="cart-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Price</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <div class="total-section" id="total-price">Total: Rp 0</div>
+        <button class="checkout-button" id="finalize-checkout">Proceed to Payment</button>
+    </div>
+
+    <!-- Modal Pop-up -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Payment Successful!</h2>
+            <p>Thank you for your purchase.</p>
+            <ul id="cart-items-modal-list"></ul>
+            <button id="go-home-button" onclick="window.location.href='home.html';">Go to Home</button>
+        </div>
+    </div>
+
+    <script>
+        // Mengambil item keranjang dari localStorage
+        const cartTable = document.querySelector('#cart-table tbody');
+        const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+        let totalPrice = 0;
+
+        if (cartItems.length > 0) {
+            cartItems.forEach(item => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><h4>${item.name}</h4></td>
+                    <td class="cart-item-price">${item.price}</td>
+                `;
+                cartTable.appendChild(row);
+
+                // Menghitung total harga
+                const numericPrice = parseFloat(item.price.replace(/[^0-9.]/g, ''));
+                if (!isNaN(numericPrice)) {
+                    totalPrice += numericPrice;
+                }
+            });
+            document.getElementById('total-price').textContent = `Total: ₹${totalPrice.toLocaleString('en-IN')}`;
+        } else {
+            const row = document.createElement('tr');
+            row.innerHTML = `<td colspan="2" style="text-align:center;color:#00d4ff;">Your cart is empty.</td>`;
+            cartTable.appendChild(row);
+            document.getElementById('total-price').textContent = `Total: ₹0`;
+        }
+
+        // Modal payment logic
+        const modal = document.getElementById("paymentModal");
+        const btn = document.getElementById("finalize-checkout");
+        const span = document.getElementsByClassName("close")[0];
+        const itemsListContainer = document.getElementById("cart-items-modal-list");
+
+        // When the user clicks on the button, open the modal
+        btn.onclick = function() {
+            if (cartItems.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            modal.style.display = "block";
+            itemsListContainer.innerHTML = "";
+            const itemsList = cartItems.map(item => `<li>${item.name} - ${item.price}</li>`).join('');
+            itemsListContainer.innerHTML = itemsList;
+            localStorage.clear();
+        };
+
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
